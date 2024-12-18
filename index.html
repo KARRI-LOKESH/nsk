@@ -1,102 +1,154 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>నవశక్తి సేవాదళం</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        #logo {
-            margin-left: 75px;
-            border: solid 2px #f30606;
-            border-radius: 5%;
-        }
-        @keyframes slide {
-            0% { transform: translateX(0); }
-            25% { transform: translateX(-100%); }
-            50% { transform: translateX(-200%); }
-            75% { transform: translateX(-300%); }
-            100% { transform: translateX(0); }
-        }
-        
-        @keyframes blink {
-            0% { color: red; }
-            20% { color: blue; }
-            40% { color: green; }
-            60% { color: orange; }
-            80% { color: white; }
-            100% { color: red; }
-        }
-        #nav {
-            padding-top: 90px;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 20px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        li {
-            transition: background-color 2s ease, color 0.3s ease;
-        }
-        li:hover {
-            color: black;
-            background-color: white;
-            font-weight: bold;
-            border: solid 0.7px red;
-            border-radius: 25%;
-        }
-        .carousel {
-            display: flex;
-            animation: slide 4s infinite linear;
-        }
-
-        .blinking-heading {
-            animation: blink 2s infinite;
-        }
-    </style>
-</head>
-<body class="bg-black text-white font-sans">
-    <header class="flex items-center justify-between py-4 px-8 shadow-md flex-wrap">
-        <div class="flex items-center" id="logo">
-            <img src="nssd logo.png" alt="Logo" class="h-[135px] w-[135px]">
-        </div>
-        <h1 class="text-xl font-bold text-center blinking-heading sm:text-3xl md:text-4xl lg:text-5xl" style="font-size: 50px;">నవశక్తి సేవాదళం</h1>
-        <nav>
-            <ul class="flex flex-col sm:flex-row sm:space-x-6 sm:space-y-0 space-y-4 items-center" id="nav">
-                <li><a href="nssd.html" target="_self">Home</a></li>
-                <li><a href="about.html" target="_blank">About</a></li>
-                <li><a href="contact.html" target="_blank">Contact</a></li>
-                <li><a href="activities.html" target="_blank">Activities</a></li>
-                <li><a href="donations.html" target="_blank">Donations</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div id="home-section" class="overflow-hidden relative h-64 bg-white">
-        <div class="carousel h-full w-full sm:w-[400%]">
-            <img src="photo1.jpg" class="w-full h-full object-cover">
-            <img src="photo2.jpg" class="w-full h-full object-cover">
-            <img src="photo3.jpg" class="w-full h-full object-cover">
-            <img src="photo4.jpg" class="w-full h-full object-cover">
-        </div>
-    </div>
-
-    <footer class="bg-black text-white p-8">
-        <div class="flex justify-between flex-wrap">
-            <div>
-                <h3 class="font-bold">Contact Details</h3>
-                <p>Phone: +91-9876543210</p>
-                <p>Email: navashakti@gmail.com</p>
-            </div>
-            <div>
-                <h3 class="font-bold">Committee Members</h3>
-                <p>John Doe: +91-9876543210</p>
-                <p>Jane Smith: +91-8765432109</p>
-            </div>
-            <div class="w-full sm:w-auto">
-                <iframe src="https://maps.app.goo.gl/dpeFuJtQkXfAHmLd6" class="w-64 h-40 border-0 sm:w-full"></iframe>
-            </div>
-        </div>
-        <p class="text-center mt-4">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>
-    </footer>
-</body>
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+   <meta charset="UTF-8">  
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+   <title>నవశక్తి సేవాదళం</title>  
+   <script src="https://cdn.tailwindcss.com"></script>  
+   <style>  
+      #logo {  
+        margin-left: 45px;  
+        border: solid 2px #f30606;  
+        border-radius: 5%;  
+      }  
+       
+      @keyframes slide {  
+        0% { transform: translateX(0); }  
+        25% { transform: translateX(-100%); }  
+        50% { transform: translateX(-200%); }  
+        75% { transform: translateX(-300%); }  
+        100% { transform: translateX(0); }  
+      }  
+       
+      @keyframes blink {  
+        0% { color: red; }  
+        20% { color: blue; }  
+        40% { color: green; }  
+        60% { color: orange; }  
+        80% { color: white; }  
+        100% { color: red; }  
+      }  
+       
+      #nav {  
+        padding-top: 90px;  
+        font-family: 'Times New Roman', Times, serif;  
+        font-size: 20px;  
+        cursor: pointer;  
+        text-decoration: none;  
+      }  
+       
+      li {  
+        transition: background-color 2s ease, color 0.3s ease;  
+      }  
+       
+      li:hover {  
+        color: black;  
+        background-color: white;  
+        font-weight: bold;  
+        border: solid 0.7px red;  
+        border-radius: 25%;  
+      }  
+       
+      .carousel {  
+        display: flex;  
+        animation: slide 4s infinite linear;  
+      }  
+  
+      .blinking-heading {  
+        animation: blink 2s infinite;  
+      }  
+       
+      /* Responsive design */  
+       
+      @media only screen and (max-width: 768px) {  
+        #logo {  
+           margin-left: 0;  
+           margin: auto;  
+        }  
+          
+        #nav {  
+           padding-top: 20px;  
+        }  
+          
+        .carousel {  
+           flex-direction: column;  
+        }  
+          
+        .carousel img {  
+           width: 100%;  
+           height: auto;  
+        }  
+          
+        footer {  
+           padding: 20px;  
+        }  
+          
+        footer div {  
+           margin-bottom: 20px;  
+        }  
+      }  
+       
+      @media only screen and (max-width: 3000px) {  
+        #nav {  
+           font-size: 16px;  
+        }  
+          
+        .blinking-heading {  
+           font-size: 20px;  
+        }  
+          
+        footer {  
+           font-size: 14px;  
+        }  
+      }  
+   </style>  
+</head>  
+<body class="bg-black text-white font-sans">  
+   <!-- Header with logo and navigation -->  
+   <header class="flex items-center justify-between py-4 px-8 shadow-md flex-wrap">  
+      <div class="flex items-center" id="logo">  
+        <img src="nssd logo.png" alt="Logo" class="h-[135px] w-[135px]">  
+      </div>  
+      <h1 class="text-xl font-bold text-center blinking-heading sm:text-3xl md:text-4xl lg:text-5xl">నవశక్తి సేవాదళం</h1>  
+      <nav>  
+        <ul class="flex flex-col sm:flex-row sm:space-x-6 sm:space-y-0 space-y-4 items-center" id="nav">  
+           <li><a href="nssd.html" target="_self">Home</a></li>  
+           <li><a href="about.html" target="_blank">About</a></li>  
+           <li><a href="contact.html" target="_blank">Contact</a></li>  
+           <li><a href="activities.html" target="_blank">Activities</a></li>  
+           <li><a href="donations.html" target="_blank">Donations</a></li>  
+        </ul>  
+      </nav>  
+   </header>  
+  
+   <!-- Image Carousel Section -->  
+   <div id="home-section" class="overflow-hidden relative h-64 bg-white">  
+      <div class="carousel h-full w-full sm:w-[400%]">  
+        <img src="photo1.jpg" class="w-full h-full object-cover">  
+        <img src="photo2.jpg" class="w-full h-full object-cover">  
+        <img src="photo3.jpg" class="w-full h-full object-cover">  
+        <img src="photo4.jpg" class="w-full h-full object-cover">  
+      </div>  
+   </div>  
+  
+   <!-- Footer Section -->  
+   <footer class="bg-black text-white p-8">  
+      <div class="flex justify-between flex-wrap">  
+        <div>  
+           <h3 class="font-bold">Contact Details</h3>  
+           <p>Phone: +91-9876543210</p>  
+           <p>Email: navashakti@gmail.com</p>  
+        </div>  
+        <div>  
+           <h3 class="font-bold">Committee Members</h3>  
+           <p>John Doe: +91-9876543210</p>  
+           <p>Jane Smith: +91-8765432109</p>  
+        </div>  
+        <div class="w-full sm:w-auto">  
+           <iframe src="https://maps.app.goo.gl/dpeFuJtQkXfAHmLd6" class="w-full sm:w-64 h-40 border-0"></iframe>  
+        </div>  
+      </div>  
+      <p class="text-center mt-4">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>  
+   </footer>  
+</body>  
 </html>
