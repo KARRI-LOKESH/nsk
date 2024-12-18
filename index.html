@@ -1,72 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- 
-      This is an HTML comment
-      You can write text in a comment and the content won't be visible in the page
-    -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>నవశక్తి సేవాదళం</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #logo {
+            margin-left: 75px;
+            border: solid 2px #f30606;
+            border-radius: 5%;
+        }
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-100%); }
+            50% { transform: translateX(-200%); }
+            75% { transform: translateX(-300%); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes blink {
+            0% { color: red; }
+            20% { color: blue; }
+            40% { color: green; }
+            60% { color: orange; }
+            80% { color: white; }
+            100% { color: red; }
+        }
+        #nav {
+            padding-top: 90px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 20px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        li {
+            transition: background-color 2s ease, color 0.3s ease;
+        }
+        li:hover {
+            color: black;
+            background-color: white;
+            font-weight: bold;
+            border: solid 0.7px red;
+            border-radius: 25%;
+        }
+        .carousel {
+            display: flex;
+            animation: slide 4s infinite linear;
+        }
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="https://glitch.com/favicon.ico" />
-
-    <!--
-      This is the page head - it contains info the browser uses
-      Like the title, which appears on the browser tab but not inside the page
-      Further down you'll see the content that displays in the page
-    -->
-    <title>Hello World!</title>
-
-    <!-- The website stylesheet -->
-    <link rel="stylesheet" href="/style.css" />
-
-    <!-- The website JavaScript file -->
-    <script src="/script.js" defer></script>
-  </head>
-  <body>
-    <!--
-      The body includes the content you see in the page
-      Each element is defined using tags, like this <div></div>
-      The attributes like class="wrapper" let us style elements in the CSS
-    -->
-    <div class="wrapper">
-      <div class="content" role="main">
-        <h1 class="title">Hello World!</h1>
-        <img
-          src="https://cdn.glitch.com/a9975ea6-8949-4bab-addb-8a95021dc2da%2Fillustration.svg?v=1618177344016"
-          class="illustration"
-          alt="Editor illustration"
-          title="Click the image!"
-        />
-        <div class="instructions">
-          <h2>Using this project</h2>
-          <p>
-            This is the Glitch <strong>Hello Website</strong> project. You can
-            use it to build your own site. Check out the code in the editor and open
-            the <span class="fileopener" data-file="TODO.md" data-line="0"
-              >TODO</span> for next steps!
-          </p>
-          <!--  🚧 TODO: ADD BUTTON HERE -->
-
-          <!-- Once you've added the button from TODO.md, click it in the page -->
-          <!-- Check out the function in script.js to see how it works -->
+        .blinking-heading {
+            animation: blink 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans">
+    <header class="flex items-center justify-between py-4 px-8 shadow-md flex-wrap">
+        <div class="flex items-center" id="logo">
+            <img src="nssd logo.png" alt="Logo" class="h-[135px] w-[135px]">
         </div>
-      </div>
+        <h1 class="text-xl font-bold text-center blinking-heading sm:text-3xl md:text-4xl lg:text-5xl" style="font-size: 50px;">నవశక్తి సేవాదళం</h1>
+        <nav>
+            <ul class="flex flex-col sm:flex-row sm:space-x-6 sm:space-y-0 space-y-4 items-center" id="nav">
+                <li><a href="nssd.html" target="_self">Home</a></li>
+                <li><a href="about.html" target="_blank">About</a></li>
+                <li><a href="contact.html" target="_blank">Contact</a></li>
+                <li><a href="activities.html" target="_blank">Activities</a></li>
+                <li><a href="donations.html" target="_blank">Donations</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home-section" class="overflow-hidden relative h-64 bg-white">
+        <div class="carousel h-full w-full sm:w-[400%]">
+            <img src="photo1.jpg" class="w-full h-full object-cover">
+            <img src="photo2.jpg" class="w-full h-full object-cover">
+            <img src="photo3.jpg" class="w-full h-full object-cover">
+            <img src="photo4.jpg" class="w-full h-full object-cover">
+        </div>
     </div>
-    <!-- The footer holds our remix button — you can keep or delete it ✂ -->
-    <footer class="footer">
-      <div class="links"></div>
-      <a
-        class="btn--remix"
-        target="_top"
-        href="https://glitch.com/edit/#!/remix/glitch-hello-website"
-      >
-        <img
-          src="https://cdn.glitch.com/605e2a51-d45f-4d87-a285-9410ad350515%2FLogo_Color.svg?v=1618199565140"
-          alt=""
-        />
-        Remix on Glitch
-      </a>
+
+    <footer class="bg-black text-white p-8">
+        <div class="flex justify-between flex-wrap">
+            <div>
+                <h3 class="font-bold">Contact Details</h3>
+                <p>Phone: +91-9876543210</p>
+                <p>Email: navashakti@gmail.com</p>
+            </div>
+            <div>
+                <h3 class="font-bold">Committee Members</h3>
+                <p>John Doe: +91-9876543210</p>
+                <p>Jane Smith: +91-8765432109</p>
+            </div>
+            <div class="w-full sm:w-auto">
+                <iframe src="https://maps.app.goo.gl/dpeFuJtQkXfAHmLd6" class="w-64 h-40 border-0 sm:w-full"></iframe>
+            </div>
+        </div>
+        <p class="text-center mt-4">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>
     </footer>
-  </body>
+</body>
 </html>
