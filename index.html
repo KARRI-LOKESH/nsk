@@ -1,155 +1,217 @@
-<!DOCTYPE html>  
-<html lang="en">  
-<head>  
-   <meta charset="UTF-8">  
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-   <title>నవశక్తి సేవాదళం</title>  
-   <script src="https://cdn.tailwindcss.com"></script>  
-   <style>  
-      #logo {  
-        margin-left: 45px;  
-        border: solid 2px #f30606;  
-        border-radius: 5%;  
-      }  
-       
-      @keyframes slide {  
-        0% { transform: translateX(0); }  
-        25% { transform: translateX(-100%); }  
-        50% { transform: translateX(-200%); }  
-        75% { transform: translateX(-300%); }  
-        100% { transform: translateX(0); }  
-      }  
-       
-      @keyframes blink {  
-        0% { color: red; }  
-        20% { color: blue; }  
-        40% { color: green; }  
-        60% { color: orange; }  
-        80% { color: white; }  
-        100% { color: red; }  
-      }  
-       
-      #nav {  
-        padding-top: 90px;  
-        font-family: 'Times New Roman', Times, serif;  
-        font-size: 30px;  
-        cursor: pointer;  
-        text-decoration: none;  
-      }  
-       
-      li {  
-        transition: background-color 2s ease, color 0.3s ease;  
-        font-size: 24px;
-      }  
-       
-      li:hover {  
-        color: black;  
-        background-color: white;  
-        font-weight: bold;  
-        border: solid 0.7px red;  
-        border-radius: 25%;  
-      }  
-       
-      .carousel {  
-        display: flex;  
-        animation: slide 4s infinite linear;  
-      }  
-  
-      .blinking-heading {  
-        animation: blink 2s infinite;  
-      }  
-       
-      /* Responsive design */  
-       
-      @media only screen and (max-width: 768px) {  
-        #logo {  
-           margin-left: 0;  
-           margin: auto;  
-        }  
-          
-        #nav {  
-           padding-top: 20px;  
-        }  
-          
-        .carousel {  
-           flex-direction: column;  
-        }  
-          
-        .carousel img {  
-           width: 100%;  
-           height: auto;  
-        }  
-          
-        footer {  
-           padding: 20px;  
-        }  
-          
-        footer div {  
-           margin-bottom: 20px;  
-        }  
-      }  
-       
-      @media only screen and (max-width: 100%) {  
-        #nav {  
-           font-size: 16px;  
-        }  
-          
-        .blinking-heading {  
-           font-size: 20px;  
-        }  
-          
-        footer {  
-           font-size: 14px;  
-        }  
-      }  
-   </style>  
-</head>  
-<body class="bg-black text-white font-sans">  
-   <!-- Header with logo and navigation -->  
-   <header class="flex items-center justify-between py-4 px-8 shadow-md flex-wrap">  
-      <div class="flex items-center" id="logo">  
-        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo" class="h-[135px] w-[135px]">  
-      </div>  
-      <h1 class="text-xl font-bold text-center blinking-heading sm:text-3xl md:text-4xl lg:text-5xl">నవశక్తి సేవాదళం</h1>  
-      <nav>  
-        <ul class="flex flex-col sm:flex-row sm:space-x-6 sm:space-y-0 space-y-4 items-center" id="nav">  
-           <li><a href="nssd.html" target="_self">Home</a></li>  
-           <li><a href="about.html" target="_blank">About</a></li>  
-           <li><a href="contact.html" target="_blank">Contact</a></li>  
-           <li><a href="activities.html" target="_blank">Activities</a></li>  
-           <li><a href="donations.html" target="_blank">Donations</a></li>  
-        </ul>  
-      </nav>  
-   </header>  
-  
-   <!-- Image Carousel Section  
-   <div id="home-section" class="overflow-hidden relative h-64 bg-white">  
-      <div class="carousel h-full w-full sm:w-[400%]">  
-        <img src="photo1.jpg" class="w-full h-full object-cover">  
-        <img src="photo2.jpg" class="w-full h-full object-cover">  
-        <img src="photo3.jpg" class="w-full h-full object-cover">  
-        <img src="photo4.jpg" class="w-full h-full object-cover">  
-      </div>  
-   </div>  -->
-  
-   <!-- Footer Section
-   <footer class="bg-black text-white p-8">  
-      <div class="flex justify-between flex-wrap">  
-        <div>  
-           <h3 class="font-bold">Contact Details</h3>  
-           <p>Phone: +91-9876543210</p>  
-           <p>Email: navashakti@gmail.com</p>  
-        </div>  
-        <div>  
-           <h3 class="font-bold">Committee Members</h3>  
-           <p>John Doe: +91-9876543210</p>  
-           <p>Jane Smith: +91-8765432109</p>  
-        </div>  
-        <div class="w-full sm:w-auto">  
-           <iframe src="https://maps.app.goo.gl/dpeFuJtQkXfAHmLd6" class="w-full sm:w-64 h-40 border-0"></iframe>  
-        </div>  
-      </div>  
-      <p class="text-center mt-4">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>  
-   </footer>  -->
-</body>  
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>నవశక్తి సేవాదళం</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body{
+            overflow-y: scroll;
+            overflow-x: hidden;
+        }
+        header{
+            background-color: black;
+            height: 140px;
+            
+        }
+      #logo {
+        width: 130px;
+        height: 125px;
+      }
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes blink {
+            0% {
+                color: red;
+            }
+
+            20% {
+                color: blue;
+            }
+
+            40% {
+                color: green;
+            }
+
+            60% {
+                color: orange;
+            }
+
+            80% {
+                color: white;
+            }
+
+            100% {
+                color: red;
+            }
+        }
+
+        #nav {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            padding-top: 80px;
+        }
+
+        li {
+            transition: background-color 2s ease, color 0.3s ease;
+            font-size: 24px;
+        }
+
+        li:hover {
+            color: black;
+            background-color: white;
+            font-weight: bold;
+            border: solid 0.7px red;
+            border-radius: 25%;
+        }
+        .hidden{
+            display: none;
+        }
+        header img{
+            width: 5vw;
+            height: 5vw;
+        }
+        .blinking-heading {
+            animation: blink 2s infinite;
+        }
+        .carousel {
+            margin-top: 20px;
+            display: flex;
+            animation: slide 10s infinite linear;
+        }
+        .image-grid {
+            align-items: center;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            
+            
+            background-color: aliceblue;
+            margin-top: 50px;
+            margin-left: 200px;
+            margin-bottom: 20px;
+            
+            
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        /* Responsive design */
+
+        @media only screen and (max-width: 768px) {
+
+            header img {
+                width: 15vw;
+                height: 15vw;
+                border: solid 1px "#ff0000";
+            }
+
+            #nav {
+                padding-top: 20px;
+            }
+
+            .carousel img {
+                width: 100%;
+                height: auto;
+            }
+
+            footer {
+                padding: 20px;
+            }
+
+            footer div {
+                margin-top: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body class="text-white font-sans">
+    <header class="flex flex-wrap items-center justify-between px-8 py-4">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo" id="logo">
+        <h1 class="text-xl font-bold blinking-heading sm:text-3xl md:text-4xl lg:text-5xl">నవశక్తి సేవాదళం</h1>
+        <button id="hamburger" class="sm:hidden flex flex-col justify-between w-6 h-6">
+            <span class="block w-full h-0.5 bg-white"></span>
+            <span class="block w-full h-0.5 bg-white"></span>
+            <span class="block w-full h-0.5 bg-white"></span>
+        </button>
+        <nav id="mobile-nav" class="sm:block">
+            <ul class="flex h-full  items-center flex-col sm:flex-row" id="nav">
+             <!--   <li class="inline-flex mx-2"><a href="nssd.html" target="_self">Home</a></li>-->
+                <li class="inline-flex mx-2"><a href="about.html" target="_blank">About</a></li>
+                <li class="inline-flex mx-2"><a href="contact.html" target="_blank">Contact</a></li>
+                <li class="inline-flex mx-2"><a href="activities.html" target="_blank">Activities</a></li>
+                <li class="inline-flex mx-2"><a href="donations.html" target="_blank">Donations</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home-section" class="overflow-hidden relative h-64 bg-white">
+        <div class="carousel h-full w-full sm:w-auto">
+            <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo">
+            <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo">
+            <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo">
+            <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo">
+            <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo">
+            <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Logo">
+        </div>
+    </div>
+    <div class="image-grid">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 1">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 2">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 3">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 4">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 5">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 6">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 7">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 8">
+        <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734593100842" alt="Image 9">
+    </div>
+    <footer class="bg-black text-white p-8">
+        <div class="flex justify-between flex-wrap">
+            <div>
+                <h3 class="font-bold">Contact Details</h3>
+                <p>Phone: +91-9876543210</p>
+                <p>Email: navashakti@gmail.com</p>
+            </div>
+            <div>
+                <h3 class="font-bold">Committee Members</h3>
+                <p>John Doe: +91-9876543210</p>
+                <p>Jane Smith: +91-8765432109</p>
+            </div>
+            <div class="w-full sm:w-auto overflow-hidden">
+                <a href="geo:0,0?q=dpeFuJtQkXfAHmLd6" target="_blank">
+                    <!-- <iframe src="https://maps.app.goo.gl/dpeFuJtQkXfAHmLd6" class="w-full sm:w-64 h-40 border-0 pointer-events-none"></iframe> -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15134.218805739565!2d83.496325!3d18.503819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3b8f58393392ad%3A0x71eef6018eb51538!2sKoratam%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1734592250022!5m2!1sen!2sin" width="250px" height="250px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </a>
+            </div>
+        </div>
+        <p class="text-center mt-4">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        hamburger.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });  
+    </script>
+</body>
+
 </html>
