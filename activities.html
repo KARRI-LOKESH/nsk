@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .activity {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .activity img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+            cursor: pointer;
+        }
+
+        .activity .description {
+            max-width: 600px;
+        }
+
+        .activity.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .add-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .add-photo input[type="text"], .add-photo input[type="file"] {
+            padding: 10px;
+            margin-bottom: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .add-photo button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-photo button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 1" onclick="navigateToDetails('activity1.html')">
+            <div class="description">
+                <h3>Activity 1</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 2" onclick="navigateToDetails('activity2.html')">
+            <div class="description">
+                <h3>Activity 2</h3>
+                <p>Praesent commodo cursus magna, vel scelerisque nisl.</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 3" onclick="navigateToDetails('activity3.html')">
+            <div class="description">
+                <h3>Activity 3</h3>
+                <p>Integer posuere erat a ante venenatis dapibus posuere velit.</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 4" onclick="navigateToDetails('activity4.html')">
+            <div class="description">
+                <h3>Activity 4</h3>
+                <p>Donec ullamcorper nulla non metus auctor fringilla.</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 5" onclick="navigateToDetails('activity5.html')">
+            <div class="description">
+                <h3>Activity 5</h3>
+                <p>Maecenas faucibus mollis interdum.</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 6" onclick="navigateToDetails('activity6.html')">
+            <div class="description">
+                <h3>Activity 6</h3>
+                <p>Nulla vitae elit libero, a pharetra augue.</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <img src="https://via.placeholder.com/200x150" alt="Activity 7" onclick="navigateToDetails('activity7.html')">
+            <div class="description">
+                <h3>Activity 7</h3>
+                <p>Vestibulum id ligula porta felis euismod semper.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="add-photo">
+        <h3>Add a New Activity Photo</h3>
+        <input type="file" id="photo-file" accept="image/*">
+        <input type="text" id="activity-name" placeholder="Enter activity name">
+        <input type="text" id="activity-description" placeholder="Enter activity description">
+        <button onclick="uploadPhoto()">Upload Photo</button>
+    </div>
+
+    <script>
+        const activitiesContainer = document.querySelector('.container');
+
+        // Load saved activities from localStorage
+        function loadSavedActivities() {
+            const savedActivities = JSON.parse(localStorage.getItem('activities')) || [];
+            savedActivities.forEach(activity => {
+                addActivityToPage(activity.image, activity.name, activity.description);
+            });
+        }
+
+        // Save new activity to localStorage
+        function saveActivity(image, name, description) {
+            const savedActivities = JSON.parse(localStorage.getItem('activities')) || [];
+            savedActivities.push({ image, name, description });
+            localStorage.setItem('activities', JSON.stringify(savedActivities));
+        }
+
+        // Add activity to the page
+        function addActivityToPage(image, name, description) {
+            const newActivity = document.createElement('div');
+            newActivity.classList.add('activity');
+            newActivity.innerHTML = `
+                <img src="${image}" alt="${name}" onclick="navigateToDetails('#')">
+                <div class="description">
+                    <h3>${name}</h3>
+                    <p>${description}</p>
+                </div>
+            `;
+            activitiesContainer.appendChild(newActivity);
+            revealOnScroll();
+        }
+
+        function revealOnScroll() {
+            const triggerBottom = window.innerHeight * 0.85;
+
+            document.querySelectorAll('.activity').forEach(activity => {
+                const activityTop = activity.getBoundingClientRect().top;
+
+                if (activityTop < triggerBottom) {
+                    activity.classList.add('visible');
+                }
+            });
+        }
+
+        function navigateToDetails(url) {
+            window.location.href = url;
+        }
+
+        // Upload photo and display it
+        function uploadPhoto() {
+            const photoFile = document.getElementById('photo-file').files[0];
+            const activityName = document.getElementById('activity-name').value;
+            const activityDescription = document.getElementById('activity-description').value;
+
+            if (photoFile && activityName && activityDescription) {
+                const reader = new FileReader();
+
+                reader.onload = function(event) {
+                    const imageData = event.target.result;
+                    addActivityToPage(imageData, activityName, activityDescription);
+                    saveActivity(imageData, activityName, activityDescription);
+                };
+
+                reader.readAsDataURL(photoFile);
+            } else {
+                alert('Please select a file and fill in all fields.');
+            }
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+
+        // Load saved activities when the page loads
+        document.addEventListener('DOMContentLoaded', loadSavedActivities);
+
+        // Trigger initial reveal in case some activities are already in view
+        revealOnScroll();
+    </script>
+</body>
+</html>
