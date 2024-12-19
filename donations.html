@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .donation-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .donation-container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .donation-container p {
+            font-size: 16px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .donation-container select,
+        .donation-container button {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .donation-container button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .donation-container button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="donation-container">
+        <h1>Donate Now</h1>
+        <p>Your generous contribution helps us make a difference. Please select the amount you would like to donate.</p>
+        
+        <!-- Donation Amount Selection -->
+        <select id="donationAmount">
+            
+            <option value="50">₹50</option>
+            <option value="100">₹100</option>
+            <option value="500">₹500</option>
+            <option value="1000">₹1000</option>
+            <option value="10">₹2000</option>
+        </select>
+
+        <a href="upi://pay?pa=srinu.g1729@okicici&pn=GULLIPALLI%20SRINU&aid=uGICAgMDcnfulSQ"><button id="donateButton">Donate Now</button></a>
+    </div>
+
+</body>
+</html>

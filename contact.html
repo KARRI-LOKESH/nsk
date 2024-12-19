@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url(https://th.bing.com/th/id/R.aa687107de7ff1e807062752b846f036?rik=VgVYRrGe0pIDIA&riu=http%3a%2f%2ftalktotrevor.co.za%2fwp-content%2fuploads%2f2015%2f11%2fContact-Us-PNG.png&ehk=19d8BZyg13oJSF7Pgx2ynIQ4Hvy96JQvm3LXoOAQc%2bE%3d&risl=&pid=ImgRaw&r=0);
+        }
+
+        .contact-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .contact-container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .contact-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-container label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .contact-container input, 
+        .contact-container textarea, 
+        .contact-container button {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .contact-container textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-container button {
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-container button:hover {
+            background-color: #0056b3;
+        }
+
+        .contact-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .contact-options a {
+            text-decoration: none;
+            color: white;
+            background-color: #25D366; /* WhatsApp green */
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-options a.call {
+            background-color: #34b7f1; /* Call color */
+        }
+
+        .contact-options a:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        <h1>Contact Us</h1>
+        <form id="contactForm">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="whatsapp">Your WhatsApp Number:</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Enter your WhatsApp number" required>
+
+            <label for="message">Your Message:</label>
+            <textarea id="message" name="message" placeholder="Enter your message" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="contact-options">
+            <a href="#" id="whatsappLink" target="_blank">Chat on WhatsApp</a>
+            <a href="#" class="call" id="callLink">Call Admin</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const whatsappLink = document.getElementById('whatsappLink');
+        const callLink = document.getElementById('callLink');
+
+        // Admin details
+        const adminWhatsApp = "916304996703"; // Replace with admin's WhatsApp number in international format
+        const adminPhone = "916304996703"; // Replace with admin's phone number
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form data
+            const name = document.getElementById('name').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const message = document.getElementById('message').value;
+
+            // Construct the WhatsApp message
+            const encodedMessage = encodeURIComponent(
+                `New Contact Submission:\n\nName: ${name}\nWhatsApp: ${whatsapp}\nMessage: ${message}`
+            );
+
+            // Set WhatsApp link with pre-filled message
+            whatsappLink.href = `https://wa.me/${adminWhatsApp}?text=${encodedMessage}`;
+
+            // Set direct call link
+            callLink.href = `tel:${adminPhone}`;
+        });
+    </script>
+</body>
+</html>
