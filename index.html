@@ -115,6 +115,49 @@
             75% { transform: translateX(-300%); }
             100% { transform: translateX(0); }
         }
+      .scrolling-container {
+            margin-top: 20px;
+            color: #000;
+            font-weight: bold;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scrolling-text {
+            display: flex;
+            animation: scroll-text 60s linear infinite;
+        }
+
+        .scrolling-text span {
+            padding-right: 50px; /* Space between names */
+            font-size: 24px;
+        }
+        @keyframes scroll-text {
+            0% {
+                transform: translateX(100%); /* Start position on the right */
+            }
+            100% {
+                transform: translateX(-100%); /* End position on the left */
+            }
+        }
+
+        /* Responsive font size */
+        @media screen and (max-width: 768px) {
+            .scrolling-text {
+                font-size: 18px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .scrolling-text {
+                font-size: 14px;
+            }
+        }
         footer{
             background-color: black;
             margin-top: 5%;
@@ -180,7 +223,66 @@
             <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/nssd%20logo.png?v=1734605103177" alt="Image 4">
         </div>
     </div>
-   
+    <div class="scrolling-container">
+        <div class="scrolling-text">
+            <span>గుల్లిపల్లి శ్రీను</span>
+            <span>ఏగిరెడ్డి పకీర నాయుడు</span>
+            <span>మడక సిద్దు</span>
+            <span>మడక మణికంఠ</span>
+            <span>మడక రాంబాబు</span>
+            <span>గుల్లిపల్లి నరసింగరావు</span>
+            <span>గుల్లిపల్లి నాగరాజు</span>
+            <span>పూడి సూరి</span>
+            <span>గుల్లిపల్లి అవినాష్</span>
+            <span>యెగిరెడ్డి ఉపేంద్ర</span>
+            <span>యెగిరెడ్డి చైతన్య</span>
+            <span>గుల్లిపల్లి శివ</span>
+            <span>గుల్లిపల్లి రమేశ్</span>
+            <span>మాటురి రవి</span>
+            <span>గుల్లిపల్లి శ్రీను</span>
+            <span>నగిరెడ్డి హరి</span>
+            <span>నగిరెడ్డి సురేష్</span>
+            <span>చీకటి శివకుమార్</span>
+            <span>చీకటి సాయి</span>
+            <span>గుల్లిపల్లి శివ</span>
+            <span>గోంగడ గణేష్</span>
+            <span>గుల్లిపల్లి శ్రీను</span>
+            <span>గుల్లిపల్లి నరసింగరావు</span>
+            <span>గుల్లిపల్లి యశ్వంత్ కుమార్</span>
+            <span>గుల్లిపల్లి హరి</span>
+            <span>బొంగు సూర్య నారాయణ</span>
+            <span>గుల్లిపల్లి శంకరరావు</span>
+            <span>గుల్లిపల్లి తారక్</span>
+            <span>చీకటి జయరామ్</span>
+            <span>గుల్లిపల్లి ఈశ్వర్ రావు</span>
+            <span>గుల్లిపల్లి అప్పల నాయుడు</span>
+            <span>గుల్లిపల్లి కార్తీక్</span>
+            <span>గుల్లిపల్లి మాధవ్ నాయుడు</span>
+            <span>తెంటు పొలిరాజు</span>
+            <span>తెంటు మణి</span>
+            <span>బొంగు బాలరాజు</span>
+            <span>బొంగు శివాజీ</span>
+            <span>గుల్లిపల్లి సన్యాసి నాయుడు</span>
+            <span>గుల్లిపల్లి గణపతి నాయుడు</span>
+            <span>గుల్లిపల్లి తిరుపతి నాయుడు</span>
+            <span>గుల్లపల్లి అప్పల నాయుడు</span>
+            <span>గుల్లిపల్లి నటరాజ్</span>
+            <span>బోను జగదేష్</span>
+            <span>బోను రాజేష్</span>
+            <span>గుల్లిపల్లి నంద కిషోర్</span>
+            <span>గుల్లిపల్లి శివరామ నాయుడు</span>
+            <span>గుల్లిపల్లి సత్యకృష్ణ</span>
+            <span>బోను జోగినాయుడు</span>
+            <span>GTR</span>
+            <span>బుడుమూరు సతీష్</span>
+            <span>చీకటి హరీ</span>
+            <span>చీకటి శ్రీకాంత్</span>
+            <span>గుల్లిపల్లి సుధ</span>
+            <span>బొంగు రామకృష్ణ</span>
+            <span>ఏగిరెడ్డి ఈశ్వర్ రావు</span>
+            <span>గుల్లిపల్లి హరి</span>
+        </div>
+    </div>
     <footer class="text-white">
         <div class="flex justify-between flex-wrap">
             <div>
