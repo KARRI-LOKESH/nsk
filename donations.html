@@ -14,20 +14,28 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            background-color: #000;
         }
 
         .donation-container {
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .donation-box {
             background: #fff;
+            margin-right: 10%;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            width: 90%;
-            max-width: 600px;
+            width: 48%; /* Each container takes up 48% of the width */
         }
 
         .donation-container h1 {
+            padding-top: 20%;
             text-align: center;
-            margin-bottom: 20px;
             font-size: 24px;
             color: #333;
         }
@@ -39,8 +47,11 @@
             margin-bottom: 20px;
         }
 
-        .donation-container select,
-        .donation-container button {
+        .donation-box select,
+        .donation-box button,
+        .donation-box input[type="text"],
+        .donation-box input[type="number"] {
+            
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
@@ -48,37 +59,98 @@
             width: 100%;
             margin-bottom: 20px;
         }
-
-        .donation-container button {
+     /*   .emoji{
+            align-items: center;
+            width: 62%;
+            height: 50%;
+            padding-left: 11%;
+        }*/
+        
+        .donation-box button {
             background-color: #28a745;
             color: white;
             cursor: pointer;
             transition: background-color 0.3s ease;
         }
 
-        .donation-container button:hover {
+        .donation-box button:hover {
             background-color: #218838;
         }
+
+        .book-donation {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+        .donation-box h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
     </style>
 </head>
 <body>
 
     <div class="donation-container">
-        <h1>Donate Now</h1>
-        <p>Your generous contribution helps us make a difference. Please select the amount you would like to donate.</p>
-        
-        <!-- Donation Amount Selection -->
-        <select id="donationAmount">
+        <!-- Money Donation Box -->
+        <div class="donation-box">
+            <h1>Donate Now</h1>
+            <p>Your generous contribution helps us make a difference to our village. Please select the amount you would like to donate.</p>
             
-            <option value="50">₹50</option>
-            <option value="100">₹100</option>
-            <option value="500">₹500</option>
-            <option value="1000">₹1000</option>
-            <option value="10">₹2000</option>
-        </select>
+            <!-- Donation Amount Selection -->
+            <select id="donationAmount">
+                <option value="50">₹50</option>
+                <option value="100">₹100</option>
+                <option value="500">₹500</option>
+                <option value="1000">₹1000</option>
+                <option value="2000">₹2000</option>
+                
+            </select>
 
-        <a href="upi://pay?pa=srinu.g1729@okicici&pn=GULLIPALLI%20SRINU&aid=uGICAgMDcnfulSQ"><button id="donateButton">Donate Now</button></a>
+            <a href="upi://pay?pa=srinu.g1729@okicici&pn=GULLIPALLI%20SRINU&aid=uGICAgMDcnfulSQ">
+                <button id="donateButton">Donate Now</button>
+            </a>
+           <!-- <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/dog.jpg?v=1734642615927" alt="" class="emoji">-->
+        </div>
+
+        <!-- Book Donation Box -->
+        <div class="donation-box">
+            <h2>Donate Books to Our Library</h2>
+            <p>If you'd like to donate books to our library, please fill in the details below:</p>
+            <form id="bookDonationForm" action="javascript:void(0)">
+                <input type="text" id="donorName" placeholder="Your Name" required>
+                <input type="text" id="donorPhone" placeholder="Your Phone Number" required>
+                <input type="number" id="numberOfBooks" placeholder="Number of Books" required>
+                <input type="text" id="bookKind" placeholder="Kind of Books" required>
+                <input type="text" id="donorAddress" placeholder="Your Address" required>
+                <button type="submit" id="submitBookDonation">Submit Donation</button>
+            </form>
+        </div>
     </div>
+
+    <script>
+        // Handle book donation form submission
+        document.getElementById('bookDonationForm').addEventListener('submit', function() {
+            const name = document.getElementById('donorName').value;
+            const phone = document.getElementById('donorPhone').value;
+            const numberOfBooks = document.getElementById('numberOfBooks').value;
+            const bookKind = document.getElementById('bookKind').value;
+            const address = document.getElementById('donorAddress').value;
+
+            // Construct the message to send to admin on WhatsApp
+            const message = `New Book Donation Request:\n\nName: ${name}\nPhone: ${phone}\nNumber of Books: ${numberOfBooks}\nKind of Books: ${bookKind}\nAddress: ${address}`;
+
+            // Encode the message for WhatsApp URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/+916304996703?text=${encodedMessage}`;
+
+            // Open WhatsApp with the pre-filled message
+            window.open(whatsappUrl, '_blank');
+
+            // Optionally reset the form
+            document.getElementById('bookDonationForm').reset();
+        });
+    </script>
 
 </body>
 </html>
