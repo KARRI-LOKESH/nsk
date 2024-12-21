@@ -240,41 +240,44 @@
             }
         }
       .donation-container {
-            margin-top: 5%;
+            margin-left: 5%;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap; /* Allow wrapping for smaller screens */
             width: 90%;
             max-width: 1200px;
+            gap: 20px; /* Space between boxes */
         }
 
         .donation-box {
             background: #fff;
-            margin-right: 10%;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            width: 48%; /* Each container takes up 48% of the width */
+            width: 48%; /* Each container takes up 48% of the width on larger screens */
         }
 
-        .donation-container h1 {
-            padding-top: 20%;
+        /* Headings */
+        .donation-box h1,
+        .donation-box h2 {
             text-align: center;
             font-size: 24px;
             color: #333;
+            margin-bottom: 10px;
         }
 
-        .donation-container p {
+        .donation-box p {
             font-size: 16px;
             color: #555;
             text-align: center;
             margin-bottom: 20px;
         }
 
+        /* Inputs, buttons, and selects */
         .donation-box select,
         .donation-box button,
         .donation-box input[type="text"],
         .donation-box input[type="number"] {
-            
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
@@ -282,13 +285,7 @@
             width: 100%;
             margin-bottom: 20px;
         }
-     /*   .emoji{
-            align-items: center;
-            width: 62%;
-            height: 50%;
-            padding-left: 11%;
-        }*/
-        
+
         .donation-box button {
             background-color: #28a745;
             color: white;
@@ -305,128 +302,131 @@
             padding-top: 10px;
             border-top: 1px solid #ddd;
         }
-        .donation-box h2 {
-            font-size: 20px;
-            margin-bottom: 20px;
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .donation-box {
+                width: 100%; /* Full width for smaller screens */
+            }
         }
 
-      footer {
-        margin-top: 8%;
-    background-color: black;
-    padding: 2%;
-    color: white;
-}
-
-footer .flex {
-    display: flex;
-    flex-wrap: wrap; /* Allow wrapping for smaller screens */
-    justify-content: space-between; /* Add space between items */
-    align-items: center; /* Align items properly */
-    text-align: left; /* Ensure proper alignment */
-}
-
-footer .flex > div {
-    flex: 1 1 100%; /* Make each column take full width on small screens */
-    margin-bottom: 20px; /* Add space between items */
-}
-
-footer .flex > div:nth-child(1), 
-footer .flex > div:nth-child(2) {
-    flex: 1 1 calc(50% - 20px); /* Adjust columns to take half the width on larger screens */
-    margin-bottom: 20px; /* Add space between rows */
-}
-
-footer .w-full {
-    text-align: center; /* Center map iframe on smaller screens */
-}
-
-footer p {
-    text-align: center; /* Center-align the copyright text */
-    margin: 0; /* Remove extra margins */
-}
-
-@media (max-width: 768px) {
-    footer .flex > div {
-        flex: 1 1 100%; /* Stack each column on smaller screens */
-        text-align: center; /* Center the content */
+    /*  footer {
+        margin-top: 5%;
+      background-color: black;
+      padding: 2%;
+      color: white;
     }
 
-    footer iframe {
-        width: 100%; /* Adjust map iframe width */
-        height: 150px; /* Adjust height for smaller screens */
+    footer .flex {
+      display: flex;
+      flex-wrap: wrap; /* Allow wrapping for smaller screens */
+      justify-content: space-between; /* Add space between items */
+      align-items: center; /* Align items properly */
+      text-align: left; /* Ensure proper alignment */
+    }
+
+    footer .flex > div {
+      flex: 1 1 100%; /* Make each column take full width on small screens */
+      margin-bottom: 20px; /* Add space between items */
+    }
+
+    footer .flex > div:nth-child(1), 
+    footer .flex > div:nth-child(2) {
+      flex: 1 1 calc(50% - 20px); /* Adjust columns to take half the width on larger screens */
+      margin-bottom: 20px; /* Add space between rows */
+    }
+
+    footer .w-full {
+      text-align: center; /* Center map iframe on smaller screens */
     }
 
     footer p {
-        font-size: 14px; /* Smaller font size for mobile */
-    }
-}
-
-      /*  .location{
-            padding-top: 3%;
-            border: solid 2px #ff0202;
-            border-radius: 5%;
-        }*/
-        /* Responsive design */
-       /* Medium Screens (Tablets) */
-@media only screen and (max-width: 768px) {
-    header img {
-        width: 10vw;
-        height: auto;
+      text-align: center; /* Center-align the copyright text */
+      margin: 0; /* Remove extra margins */
     }
 
-    h1 {
-        font-size: 2rem;
+    @media (max-width: 768px) {
+      footer .flex > div {
+          flex: 1 1 100%; /* Stack each column on smaller screens */
+          text-align: center; /* Center the content */
+      }
+
+      footer iframe {
+          width: 100%; /* Adjust map iframe width */
+          height: 150px; /* Adjust height for smaller screens */
+      }
+
+      footer p {
+          font-size: 14px; /* Smaller font size for mobile */
+      }
     }
 
-    .photo-grid {
-        grid-template-columns: repeat(2, 1fr); /* Two columns */
-        gap: 20px;
+        /*  .location{
+              padding-top: 3%;
+              border: solid 2px #ff0202;
+              border-radius: 5%;
+          }*/
+          /* Responsive design */
+         /* Medium Screens (Tablets) */
+    @media only screen and (max-width: 768px) {
+      header img {
+          width: 10vw;
+          height: auto;
+      }
+
+      h1 {
+          font-size: 2rem;
+      }
+
+      .photo-grid {
+          grid-template-columns: repeat(2, 1fr); /* Two columns */
+          gap: 20px;
+      }
+
+      nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+      }
+
+      footer {
+          padding: 20px;
+          text-align: center;
+      }
     }
 
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
+    /* Large Screens (Laptops) */
+    @media only screen and (max-width: 1024px) {
+      .photo-grid {
+          grid-template-columns: repeat(3, 1fr); /* Three columns */
+          gap: 20px;
+      }
+
+      header img {
+          width: 8vw;
+          height: auto;
+      }
+
+      h1 {
+          font-size: 2.5rem;
+      }
     }
 
-    footer {
-        padding: 20px;
-        text-align: center;
-    }
-}
+    /* Very Large Screens (Desktops) */
+    @media only screen and (min-width: 1200px) {
+      .photo-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 30px;
+      }
 
-/* Large Screens (Laptops) */
-@media only screen and (max-width: 1024px) {
-    .photo-grid {
-        grid-template-columns: repeat(3, 1fr); /* Three columns */
-        gap: 20px;
-    }
+      h1 {
+          font-size: 3rem;
+      }
 
-    header img {
-        width: 8vw;
-        height: auto;
+      header img {
+          width: 6vw;
+          height: auto;
+      }
     }
-
-    h1 {
-        font-size: 2.5rem;
-    }
-}
-
-/* Very Large Screens (Desktops) */
-@media only screen and (min-width: 1200px) {
-    .photo-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-    }
-
-    h1 {
-        font-size: 3rem;
-    }
-
-    header img {
-        width: 6vw;
-        height: auto;
-    }
-}
 
     </style>
 </head>
@@ -603,26 +603,46 @@ footer p {
             </form>
         </div>
     </div>
-    <footer class="text-white">
-        <div class="flex justify-between flex-wrap">
-            <div>
-                <h3 class="font-bold">Contact Details</h3>
-                <p><b>Phone: +91-6304996703</b></p>
-                <p><b>Email: koratam1729@gmail.com</b></p>
-            </div>
-            <div>
-                <h3 class="font-bold">Committee Leader</h3>
-              <p><b>Gullipalli Narasingh</b></p>
-            </div>
-            <div class="w-full sm:w-auto overflow-hidden">
-                <a href="geo:0,0?q=dpeFuJtQkXfAHmLd6" class="location" target="_self">
-                <!--    <iframe src="https://maps.app.goo.gl/dpeFuJtQkXfAHmLd6" class="w-full sm:w-64 h-40 border-0 pointer-events-none"></iframe> -->
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15134.218805739565!2d83.496325!3d18.503819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3b8f58393392ad%3A0x71eef6018eb51538!2sKoratam%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1734592250022!5m2!1sen!2sin" width="170" height="170" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </a>
-            </div>
+    <footer style="background-color: #000; color: #fff; padding: 20px 10px;">
+    <div class="footer-container" style="display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: auto; gap: 20px;">
+        <!-- About Section -->
+        <div class="footer-about" style="flex: 1 1 100%; text-align: center;">
+            <h3 style="margin-bottom: 10px;">About Us</h3>
+            <p style="margin: 0; font-size: 14px;">We are dedicated to serving our community and making a difference. Join us to make an impact!</p>
         </div>
-        <p class="text-center mt-4">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>
-    </footer>
+
+        <!-- Contact Section -->
+        <div class="footer-contact" style="flex: 1 1 calc(33.33% - 20px); text-align: center; min-width: 250px;">
+            <h3 style="margin-bottom: 10px;">Contact Us</h3>
+            <p style="margin: 5px 0;">Phone: +91-6304996703</p>
+            <p style="margin: 5px 0;">Email: koratam1729@gmail.com</p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="footer-links" style="flex: 1 1 calc(33.33% - 20px); text-align: center; min-width: 250px;">
+            <h3 style="margin-bottom: 10px;">Quick Links</h3>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li><a href="about.html" style="color: #fff; text-decoration: none; font-size: 14px;">About</a></li>
+                <li><a href="contact.html" style="color: #fff; text-decoration: none; font-size: 14px;">Contact</a></li>
+                <li><a href="activities.html" style="color: #fff; text-decoration: none; font-size: 14px;">Activities</a></li>
+             <!--   <li><a href="donations.html" style="color: #fff; text-decoration: none; font-size: 14px;">Donate</a></li>-->
+            </ul>
+        </div>
+
+        <!-- Map Section -->
+        <div class="footer-map" style="flex: 1 1 calc(33.33% - 20px); text-align: center; min-width: 250px;">
+            <h3 style="margin-bottom: 10px;">Find Us</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15134.218805739565!2d83.496325!3d18.503819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3b8f58393392ad%3A0x71eef6018eb51538!2sKoratam%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1734592250022!5m2!1sen!2sin" 
+                width="100%" height="150" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div style="text-align: center; margin-top: 20px; font-size: 12px;">
+        <p style="margin: 0;">&copy; 2024 నవశక్తి సేవాదళం. All rights reserved.</p>
+    </div>
+</footer>
+
     
     <script>
         const hamburger = document.getElementById('hamburger');
