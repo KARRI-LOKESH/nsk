@@ -16,7 +16,22 @@
             min-height: 100vh;
             background-color: #000;
         }
+         .modal .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
 
+        .modal .close-btn:hover {
+            background-color: #cc0000;
+        }
         .contact-container {
             background: #fff;
             padding: 20px;
@@ -98,6 +113,9 @@
 </head>
 <body>
     <div class="contact-container">
+      <div class="modal" id="image-modal">
+        <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
         <h1>Contact Us</h1>
         <form id="contactForm">
             <label for="name">Your Name:</label>
