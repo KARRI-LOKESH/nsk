@@ -11,13 +11,22 @@
             margin: 0;
             padding: 0;
             background-image: url(https://cdn.lifestyleasia.com/wp-content/uploads/sites/6/2020/02/07160345/changluntwitter-1024x681.jpeg);
-            
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
         }
 
         /* Header and Navigation */
         header {
             background-color: #333;
             padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         header nav ul {
@@ -53,32 +62,29 @@
             max-width: 900px;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0; /* Start hidden */
+            transform: translateY(20px); /* Start slightly below */
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .about-section h1 {
-            text-align: center;
+        .about-section.visible {
+            opacity: 1; /* Become visible */
+            transform: translateY(0); /* Move into position */
+        }
+
+        .about-section h1, .about-section h2 {
             color: #333;
         }
 
-        .about-section p {
+        .about-section p, .about-section ul li {
             font-size: 18px;
             line-height: 1.6;
             color: #555;
         }
 
-        .about-section h2 {
-            margin-top: 30px;
-            color: #333;
-        }
-
         .about-section ul {
             list-style-type: disc;
             margin-left: 40px;
-        }
-
-        .about-section ul li {
-            font-size: 18px;
-            color: #555;
         }
 
         /* Footer */
@@ -91,31 +97,66 @@
     </style>
 </head>
 <body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#landmark">Landmark</a></li>
+                <li><a href="#life">Life in Koratam</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main>
-        <section class="about-section">
-            <h1><b>Welcome to Our Village</b></h1>
+        <section id="about" class="about-section">
+            <h1>Welcome to Our Village</h1>
             <p>Koratam is a serene and picturesque village known for its rich cultural heritage and peaceful environment. Our village offers a glimpse into traditional rural life while also being home to a significant spiritual landmark.</p>
-            <h2>Famous Landmark: Sri Sri Sri Koti Lingeswara swami Mandir</h2>
-            <p>Koratam is widely recognized for the Sri Sri Sri Koti Lingeswaralayam Mandir, a sacred temple dedicated to Lord Shiva. This temple is a spiritual epicenter for devotees from the village and neighboring regions. Known for its divine ambiance and unique architectural design, the temple is a symbol of faith and devotion.</p>
+        </section>
+
+        <section id="landmark" class="about-section">
+            <h2>Famous Landmark: Sri Sri Sri Koti Lingeswara Swami Mandir</h2>
+            <p>Koratam is widely recognized for the Sri Sri Sri Koti Lingeswaralayam Mandir, a sacred temple dedicated to Lord Shiva. This temple is a spiritual epicenter for devotees from the village and neighboring regions.</p>
             <ul>
-                <li><strong>significance:</strong>The temple houses countless Shiva Lingas, symbolizing the infinite manifestations of Lord Shiva. It attracts pilgrims during festivals, especially during Maha Shivaratri, when grand celebrations take place.</li>
-                <li><strong>architecture</strong>The temple boasts traditional South Indian architecture with intricate carvings, vibrant sculptures, and a serene sanctum that radiates spiritual energy.</li>
+                <li><strong>Significance:</strong> The temple houses countless Shiva Lingas, symbolizing the infinite manifestations of Lord Shiva. It attracts pilgrims during festivals, especially during Maha Shivaratri, when grand celebrations take place.</li>
+                <li><strong>Architecture:</strong> The temple boasts traditional South Indian architecture with intricate carvings, vibrant sculptures, and a serene sanctum that radiates spiritual energy.</li>
             </ul>
-            <h2><b>Life in Koratam</b></h2>
+        </section>
+
+        <section id="life" class="about-section">
+            <h2>Life in Koratam</h2>
             <ul>
-                <li><strong>Community and Culture:</strong>The villagers of Koratam are known for their hospitality and close-knit community spirit. Festivals and religious events are celebrated with enthusiasm and collective participation.</li>
-                <li><strong>Agriculture:</strong>Farming is the primary occupation, with the fertile land producing a variety of crops. The natural surroundings enhance the village's beauty and provide a sustainable lifestyle for its residents.</li>
-                <li><strong>Tourism:</strong>Visitors to Koratam often come to experience its tranquil environment and to seek blessings at the Koti Lingeswaralayam Mandir.</li>
+                <li><strong>Community and Culture:</strong> The villagers of Koratam are known for their hospitality and close-knit community spirit. Festivals and religious events are celebrated with enthusiasm and collective participation.</li>
+                <li><strong>Agriculture:</strong> Farming is the primary occupation, with the fertile land producing a variety of crops. The natural surroundings enhance the village's beauty and provide a sustainable lifestyle for its residents.</li>
+                <li><strong>Tourism:</strong> Visitors to Koratam often come to experience its tranquil environment and to seek blessings at the Koti Lingeswaralayam Mandir.</li>
             </ul>
-            <h2><b>Conclusion</b></h2>
+        </section>
+
+        <section id="conclusion" class="about-section">
+            <h2>Conclusion</h2>
             <p>Koratam is more than just a village; it is a spiritual haven and a testament to the enduring traditions of rural India. The Sri Sri Sri Koti Lingeswaralayam Mandir stands as a beacon of faith, drawing people from far and wide while keeping the cultural and spiritual heritage of Koratam alive.</p>
         </section>
     </main>
 
     <footer>
-        <p>&copy; Koratam village. All rights reserved.</p>
+        <p>&copy; Koratam Village. All rights reserved.</p>
     </footer>
 
+    <script>
+        // Reveal sections on scroll
+        const sections = document.querySelectorAll('.about-section');
+
+        const revealOnScroll = () => {
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom >= 0) {
+                    section.classList.add('visible');
+                }
+            });
+        };
+
+        document.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll); // Trigger on page load
+    </script>
 </body>
 </html>
