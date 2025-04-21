@@ -1,236 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Activities Page</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #000;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Activities Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      overflow-x: hidden;
+    }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-        .description {
-            font-family: sans-serif;
-            font-weight: bold;
-            color: #fff;
-        }
+    .description {
+      color: #fff;
+      font-weight: bold;
+    }
 
-        .activity {
-            display: flex;
-            align-items: center;
-            margin-bottom: 40px;
-            opacity: 0;
-            transform: translateY(100px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
+    .activity {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(100px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
 
-        .activity img {
-            width: 200px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-right: 20px;
-            cursor: pointer;
-        }
+    .activity img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right: 20px;
+      cursor: pointer;
+    }
 
-        .activity .description {
-            max-width: 600px;
-        }
+    .activity .description {
+      max-width: 600px;
+    }
 
-        .activity.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .activity.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        .add-photo {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 20px;
-            color: #fff;
-        }
+    .add-photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      color: #fff;
+    }
 
-        .add-photo input[type="text"], .add-photo input[type="file"] {
-            padding: 10px;
-            margin-bottom: 10px;
-            width: 300px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+    .add-photo input,
+    .add-photo button {
+      margin: 5px;
+      padding: 10px;
+      width: 300px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
 
-        .add-photo button {
-            padding: 10px 20px;
-            background-color: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+    .add-photo button {
+      background-color: #007bff;
+      color: #fff;
+      cursor: pointer;
+      border: none;
+    }
 
-        .add-photo button:hover {
-            background-color: #0056b3;
-        }
+    .add-photo button:hover {
+      background-color: #0056b3;
+    }
 
-        /* Full-screen modal styles */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
 
-        .modal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 10px;
-        }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
 
-        .modal .close-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background-color: #ff0000;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            padding: 10px 20px;
-            cursor: pointer;
-            font-size: 16px;
-        }
+    .modal .close-btn {
+      position: absolute;
+      top: 20px; right: 20px;
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
 
-        .modal .close-btn:hover {
-            background-color: #cc0000;
-        }
-    </style>
+    .media-section {
+      margin-top: 40px;
+      color: #fff;
+    }
+
+    .media-pair {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .media-pair audio,
+    .media-pair iframe {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .media-pair {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="activity">
-            <img src="https://via.placeholder.com/200x150" alt="Activity 6" onclick="openModal(this)">
-            <div class="description">
-                <h3>Activity 6</h3>
-                <p>Nulla vitae elit libero, a pharetra augue.</p>
-            </div>
+  <div class="container">
+    <!-- Existing Activities -->
+    <div class="activity">
+      <img src="https://via.placeholder.com/200x150" alt="Activity 6" onclick="openModal(this)">
+      <div class="description">
+        <h3>Activity 6</h3>
+        <p>Nulla vitae elit libero, a pharetra augue.</p>
+      </div>
+    </div>
+
+    <div class="activity">
+      <img src="https://via.placeholder.com/200x150" alt="Activity 7" onclick="openModal(this)">
+      <div class="description">
+        <h3>Activity 7</h3>
+        <p>Vestibulum id ligula porta felis euismod semper.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add New Activity -->
+  <div class="add-photo">
+    <h3>Add a New Activity Photo</h3>
+    <input type="file" id="photo-file" accept="image/*" />
+    <input type="text" id="activity-name" placeholder="Enter activity name" />
+    <input type="text" id="activity-description" placeholder="Enter activity description" />
+    <button onclick="uploadPhoto()">Upload Photo</button>
+  </div>
+
+  <!-- Modal for full-screen image -->
+  <div class="modal" id="image-modal">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <img id="modal-img" src="" alt="Full Screen Image" />
+  </div>
+
+  <!-- Songs & Videos Section -->
+  <div class="container media-section">
+    <h2>Kolatam Songs & Videos</h2>
+
+    <div class="media-pair">
+      <audio controls>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3" />
+        Your browser does not support the audio element.
+      </audio>
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div class="media-pair">
+      <audio controls>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mp3" />
+        Your browser does not support the audio element.
+      </audio>
+      <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const activitiesContainer = document.querySelector('.container');
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('modal-img');
+
+    function openModal(imageElement) {
+      modal.style.display = 'flex';
+      modalImg.src = imageElement.src;
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    function loadSavedActivities() {
+      const savedActivities = JSON.parse(localStorage.getItem('activities')) || [];
+      savedActivities.forEach(activity => {
+        addActivityToPage(activity.image, activity.name, activity.description);
+      });
+    }
+
+    function saveActivity(image, name, description) {
+      const savedActivities = JSON.parse(localStorage.getItem('activities')) || [];
+      savedActivities.push({ image, name, description });
+      localStorage.setItem('activities', JSON.stringify(savedActivities));
+    }
+
+    function addActivityToPage(image, name, description) {
+      const newActivity = document.createElement('div');
+      newActivity.classList.add('activity');
+      newActivity.innerHTML = `
+        <img src="${image}" alt="${name}" onclick="openModal(this)">
+        <div class="description">
+          <h3>${name}</h3>
+          <p>${description}</p>
         </div>
+      `;
+      activitiesContainer.appendChild(newActivity);
+      revealOnScroll();
+    }
 
-        <div class="activity">
-            <img src="https://via.placeholder.com/200x150" alt="Activity 7" onclick="openModal(this)">
-            <div class="description">
-                <h3>Activity 7</h3>
-                <p>Vestibulum id ligula porta felis euismod semper.</p>
-            </div>
-        </div>
-    </div>
+    function uploadPhoto() {
+      const photoFile = document.getElementById('photo-file').files[0];
+      const activityName = document.getElementById('activity-name').value || "New Activity";
+      const activityDescription = document.getElementById('activity-description').value || "No description provided";
 
-    <div class="add-photo">
-        <h3>Add a New Activity Photo</h3>
-        <input type="file" id="photo-file" accept="image/*">
-        <input type="text" id="activity-name" placeholder="Enter activity name">
-        <input type="text" id="activity-description" placeholder="Enter activity description">
-        <button onclick="uploadPhoto()">Upload Photo</button>
-    </div>
+      if (photoFile) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const imageData = event.target.result;
+          addActivityToPage(imageData, activityName, activityDescription);
+          saveActivity(imageData, activityName, activityDescription);
+        };
+        reader.readAsDataURL(photoFile);
+      } else {
+        alert('Please select a photo.');
+      }
+    }
 
-    <!-- Modal for full-screen image -->
-    <div class="modal" id="image-modal">
-        <button class="close-btn" onclick="closeModal()">Close</button>
-        <img id="modal-img" src="" alt="Full Screen Image">
-    </div>
-
-    <script>
-        const activitiesContainer = document.querySelector('.container');
-        const modal = document.getElementById('image-modal');
-        const modalImg = document.getElementById('modal-img');
-
-        // Open the modal and display the clicked image
-        function openModal(imageElement) {
-            modal.style.display = 'flex';
-            modalImg.src = imageElement.src;
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.85;
+      document.querySelectorAll('.activity').forEach(activity => {
+        const activityTop = activity.getBoundingClientRect().top;
+        if (activityTop < triggerBottom) {
+          activity.classList.add('visible');
         }
+      });
+    }
 
-        // Close the modal
-        function closeModal() {
-            modal.style.display = 'none';
-        }
-
-        // Other existing functions (loadSavedActivities, saveActivity, addActivityToPage)
-        function loadSavedActivities() {
-            const savedActivities = JSON.parse(localStorage.getItem('activities')) || [];
-            savedActivities.forEach(activity => {
-                addActivityToPage(activity.image, activity.name, activity.description);
-            });
-        }
-
-        function saveActivity(image, name, description) {
-            const savedActivities = JSON.parse(localStorage.getItem('activities')) || [];
-            savedActivities.push({ image, name, description });
-            localStorage.setItem('activities', JSON.stringify(savedActivities));
-        }
-
-        function addActivityToPage(image, name, description) {
-            const newActivity = document.createElement('div');
-            newActivity.classList.add('activity');
-            newActivity.innerHTML = `
-                <img src="${image}" alt="${name}" onclick="openModal(this)">
-                <div class="description">
-                    <h3>${name}</h3>
-                    <p>${description}</p>
-                </div>
-            `;
-            activitiesContainer.appendChild(newActivity);
-            revealOnScroll();
-        }
-
-        function revealOnScroll() {
-            const triggerBottom = window.innerHeight * 0.85;
-
-            document.querySelectorAll('.activity').forEach(activity => {
-                const activityTop = activity.getBoundingClientRect().top;
-
-                if (activityTop < triggerBottom) {
-                    activity.classList.add('visible');
-                }
-            });
-        }
-
-        function uploadPhoto() {
-            const photoFile = document.getElementById('photo-file').files[0];
-            const activityName = document.getElementById('activity-name').value || "New Activity";
-            const activityDescription = document.getElementById('activity-description').value || "No description available";
-
-            if (photoFile) {
-                const reader = new FileReader();
-
-                reader.onload = function(event) {
-                    const imageData = event.target.result;
-                    addActivityToPage(imageData, activityName, activityDescription);
-                    saveActivity(imageData, activityName, activityDescription);
-                };
-
-                reader.readAsDataURL(photoFile);
-            } else {
-                alert('Please select a photo to upload.');
-            }
-        }
-
-        window.addEventListener('scroll', revealOnScroll);
-        document.addEventListener('DOMContentLoaded', loadSavedActivities);
-        revealOnScroll();
-    </script>
+    window.addEventListener('scroll', revealOnScroll);
+    document.addEventListener('DOMContentLoaded', loadSavedActivities);
+    revealOnScroll();
+  </script>
 </body>
 </html>
