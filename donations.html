@@ -9,12 +9,11 @@
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
+            background-color: #000;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-color: #000;
         }
 
         .donation-container {
@@ -30,7 +29,7 @@
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            width: 48%; /* Each container takes up 48% of the width */
+            width: 48%;
         }
 
         .donation-container h1 {
@@ -51,21 +50,15 @@
         .donation-box button,
         .donation-box input[type="text"],
         .donation-box input[type="number"] {
-            
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
             font-size: 16px;
             width: 100%;
             margin-bottom: 20px;
+            color: #000; /* Ensure black text inside fields */
         }
-     /*   .emoji{
-            align-items: center;
-            width: 62%;
-            height: 50%;
-            padding-left: 11%;
-        }*/
-        
+
         .donation-box button {
             background-color: #28a745;
             color: white;
@@ -82,11 +75,12 @@
             padding-top: 10px;
             border-top: 1px solid #ddd;
         }
+
         .donation-box h2 {
             font-size: 20px;
             margin-bottom: 20px;
         }
-
+      
     </style>
 </head>
 <body>
@@ -104,13 +98,11 @@
                 <option value="500">₹500</option>
                 <option value="1000">₹1000</option>
                 <option value="2000">₹2000</option>
-                
             </select>
 
             <a href="upi://pay?pa=srinu.g1729@okicici&pn=GULLIPALLI%20SRINU&aid=uGICAgMDcnfulSQ">
                 <button id="donateButton">Donate Now</button>
             </a>
-           <!-- <img src="https://cdn.glitch.global/94ffa162-c64e-4af0-a8df-63a275e0208b/dog.jpg?v=1734642615927" alt="" class="emoji">-->
         </div>
 
         <!-- Book Donation Box -->
